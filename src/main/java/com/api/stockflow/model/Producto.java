@@ -1,0 +1,117 @@
+package com.api.stockflow.model;
+
+import java.math.BigDecimal;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
+
+@Entity
+@Table(name = "producto")
+public class Producto {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Long id;
+
+    @NotBlank(message = "El nombre es obligatorio")
+    @Size(max = 50)
+    @Column(name = "nombre", nullable = false, unique = true, length = 50)
+    private String nombre;
+
+    @NotNull(message = "El precio es obligatorio")
+    @Positive(message = "El precio debe ser mayor a cero")
+    @Column(name = "precio", nullable = false)
+    private BigDecimal precio;
+
+    @PositiveOrZero(message = "El stock no puede ser negativo")
+    @Column(name = "stock", nullable = false)
+    private int stock;
+
+    @Size(max = 500)
+    @Column(name = "descripcion")
+    private String descripcion;
+
+    @PositiveOrZero(message = "El stock minimo no puede ser negativo")
+    @Column(name = "stock_minimo", nullable = false)
+    private int stock_minimo;
+
+    @NotNull(message = "La categoria es obligatoria")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "categoria_id", nullable = false)
+    private Categoria categoria_id;
+
+
+    public Producto() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public BigDecimal getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(BigDecimal precio) {
+        this.precio = precio;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public int getStock_minimo() {
+        return stock_minimo;
+    }
+
+    public void setStock_minimo(int stock_minimo) {
+        this.stock_minimo = stock_minimo;
+    }
+
+    public Categoria getCategoria_id() {
+        return categoria_id;
+    }
+
+    public void setCategoria_id(Categoria categoria_id) {
+        this.categoria_id = categoria_id;
+    }
+
+    
+}
