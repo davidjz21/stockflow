@@ -1,10 +1,9 @@
-package com.api.stockflow.model;
+package com.stockflow.api.model;
 
 import java.math.BigDecimal;
-import java.text.DateFormat;
 import java.time.LocalDateTime;
 
-import com.api.stockflow.enums.EstadoVenta;
+import com.stockflow.api.enums.EstadoVenta;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -35,7 +34,7 @@ public class Venta {
 
     @NotNull(message = "El total es obligatorio")
     @PositiveOrZero(message = "El total no puede ser negativo")
-    @Column(name = "total", nullable = false)
+    @Column(name = "total", nullable = false, precision = 10, scale = 2)
     private BigDecimal total;
 
     @NotNull(message = "El estado es obligatorio")
@@ -47,5 +46,48 @@ public class Venta {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
+
+    public Venta() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public LocalDateTime getFechaVenta() {
+        return fechaVenta;
+    }
+
+    public void setFechaVenta(LocalDateTime fechaVenta) {
+        this.fechaVenta = fechaVenta;
+    }
+
+    public BigDecimal getTotal() {
+        return total;
+    }
+
+    public void setTotal(BigDecimal total) {
+        this.total = total;
+    }
+
+    public EstadoVenta getEstado() {
+        return estado;
+    }
+
+    public void setEstado(EstadoVenta estado) {
+        this.estado = estado;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
 
 }

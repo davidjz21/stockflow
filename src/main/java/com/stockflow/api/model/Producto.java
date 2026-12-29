@@ -1,4 +1,4 @@
-package com.api.stockflow.model;
+package com.stockflow.api.model;
 
 import java.math.BigDecimal;
 
@@ -33,26 +33,25 @@ public class Producto {
 
     @NotNull(message = "El precio es obligatorio")
     @Positive(message = "El precio debe ser mayor a cero")
-    @Column(name = "precio", nullable = false)
+    @Column(name = "precio", nullable = false, precision = 10, scale = 2)
     private BigDecimal precio;
 
     @PositiveOrZero(message = "El stock no puede ser negativo")
     @Column(name = "stock", nullable = false)
-    private int stock;
+    private Integer stock;
 
     @Size(max = 500)
-    @Column(name = "descripcion")
+    @Column(name = "descripcion", length = 500)
     private String descripcion;
 
     @PositiveOrZero(message = "El stock minimo no puede ser negativo")
     @Column(name = "stock_minimo", nullable = false)
-    private int stock_minimo;
+    private Integer stockMinimo;
 
     @NotNull(message = "La categoria es obligatoria")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "categoria_id", nullable = false)
-    private Categoria categoria_id;
-
+    private Categoria categoria;
 
     public Producto() {
     }
@@ -81,11 +80,11 @@ public class Producto {
         this.precio = precio;
     }
 
-    public int getStock() {
+    public Integer getStock() {
         return stock;
     }
 
-    public void setStock(int stock) {
+    public void setStock(Integer stock) {
         this.stock = stock;
     }
 
@@ -97,21 +96,20 @@ public class Producto {
         this.descripcion = descripcion;
     }
 
-    public int getStock_minimo() {
-        return stock_minimo;
+    public int getStockMinimo() {
+        return stockMinimo;
     }
 
-    public void setStock_minimo(int stock_minimo) {
-        this.stock_minimo = stock_minimo;
+    public void setStockMinimo(int stockMinimo) {
+        this.stockMinimo = stockMinimo;
     }
 
-    public Categoria getCategoria_id() {
-        return categoria_id;
+    public Categoria getCategoria() {
+        return categoria;
     }
 
-    public void setCategoria_id(Categoria categoria_id) {
-        this.categoria_id = categoria_id;
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
     }
 
-    
 }

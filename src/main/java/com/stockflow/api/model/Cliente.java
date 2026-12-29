@@ -1,4 +1,4 @@
-package com.api.stockflow.model;
+package com.stockflow.api.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -6,12 +6,13 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name = "categoria")
-public class Categoria {
+@Table(name = "cliente")
+public class Cliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,14 +21,19 @@ public class Categoria {
 
     @NotBlank(message = "El nombre es obligatorio")
     @Size(max = 50)
-    @Column(name = "nombre", nullable = false, unique = true, length = 50)
+    @Column(name = "nombre", nullable = false, length = 50)
     private String nombre;
 
-    @Size(max = 500)
-    @Column(name = "descripcion", length = 500)
-    private String descripcion;
+    @Email(message = "El correo electronico no es valido")
+    @Size(max = 50)
+    @Column(name = "email", length = 50)
+    private String email;
 
-    public Categoria() {
+    @Size(max = 20)
+    @Column(name = "celular", length = 20)
+    private String celular;
+
+    public Cliente() {
     }
 
     public Long getId() {
@@ -46,12 +52,20 @@ public class Categoria {
         this.nombre = nombre;
     }
 
-    public String getDescripcion() {
-        return descripcion;
+    public String getEmail() {
+        return email;
     }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getCelular() {
+        return celular;
+    }
+
+    public void setCelular(String celular) {
+        this.celular = celular;
     }
 
 }

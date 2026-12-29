@@ -1,4 +1,4 @@
-package com.api.stockflow.enums;
+package com.stockflow.api.enums;
 
 public enum EstadoVenta {
     PENDIENTE,

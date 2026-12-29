@@ -1,13 +1,9 @@
-package com.api.stockflow.model;
+package com.stockflow.api.model;
 
-import java.time.LocalDateTime;
-
-import com.api.stockflow.enums.TipoMovimiento;
+import java.math.BigDecimal;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -17,41 +13,42 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name = "movimiento_inventario")
-public class MovimientoInventario {
+@Table(name = "detalle_venta")
+public class DetalleVenta {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
 
-    @NotNull(message = "El tipo de movimiento es obligatorio")
-    @Enumerated(EnumType.STRING)
-    @Column(name = "tipo", nullable = false, length = 20)
-    private TipoMovimiento tipo;
-
     @NotNull(message = "La cantidad es obligatoria")
     @Positive(message = "La cantidad debe ser mayor que cero")
     @Column(name = "cantidad", nullable = false)
     private Integer cantidad;
 
-    @NotNull(message = "La fecha es obligatoria")
-    @Column(name = "fecha", nullable = false)
-    private LocalDateTime fecha;
+    @NotNull(message = "El precio unitario es obligatorio")
+    @Positive(message = "El precio unitario debe ser mayor que cero")
+    @Column(name = "precio_unitario")
+    private BigDecimal precioUnitario;
 
-    @Size(max = 500)
-    @Column(name = "razon", length = 500)
-    private String razon;
+    @NotNull(message = "El subtotal es obligatorio")
+    @Positive(message = "El subtotal debe ser mayor que cero")
+    @Column(name = "subtotal", nullable = false)
+    private BigDecimal subtotal;
+
+    @NotNull(message = "La venta es obligatoria")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "venta_id", nullable = false)
+    private Venta venta;
 
     @NotNull(message = "El producto es obligatorio")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "producto_id", nullable = false)
     private Producto producto;
 
-    public MovimientoInventario() {
+    public DetalleVenta() {
     }
 
     public Long getId() {
@@ -62,14 +59,6 @@ public class MovimientoInventario {
         this.id = id;
     }
 
-    public TipoMovimiento getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(TipoMovimiento tipo) {
-        this.tipo = tipo;
-    }
-
     public int getCantidad() {
         return cantidad;
     }
@@ -78,20 +67,28 @@ public class MovimientoInventario {
         this.cantidad = cantidad;
     }
 
-    public LocalDateTime getFecha() {
-        return fecha;
+    public BigDecimal getPrecioUnitario() {
+        return precioUnitario;
     }
 
-    public void setFecha(LocalDateTime fecha) {
-        this.fecha = fecha;
+    public void setPrecioUnitario(BigDecimal precioUnitario) {
+        this.precioUnitario = precioUnitario;
     }
 
-    public String getRazon() {
-        return razon;
+    public BigDecimal getSubtotal() {
+        return subtotal;
     }
 
-    public void setRazon(String razon) {
-        this.razon = razon;
+    public void setSubtotal(BigDecimal subtotal) {
+        this.subtotal = subtotal;
+    }
+
+    public Venta getVenta() {
+        return venta;
+    }
+
+    public void setVenta(Venta venta) {
+        this.venta = venta;
     }
 
     public Producto getProducto() {
